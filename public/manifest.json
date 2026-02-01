@@ -1,0 +1,52 @@
+{
+    "name": "Titanz Chicken Order App",
+    "short_name": "Titanz",
+    "description": "Premium Fried Chicken Ordering Experience",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0a0a0a",
+    "theme_color": "#0a0a0a",
+    "orientation": "portrait",
+    "categories": [
+        "food",
+        "shopping"
+    ],
+    "shortcuts": [
+        {
+            "name": "Track Last Order",
+            "url": "/orders",
+            "description": "Quickly check your recent orders",
+            "icons": [
+                {
+                    "src": "/pwa-icon.png",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "Titanz Menu",
+            "url": "/menu",
+            "description": "Browse the latest menu",
+            "icons": [
+                {
+                    "src": "/pwa-icon.png",
+                    "sizes": "192x192"
+                }
+            ]
+        }
+    ],
+    "icons": [
+        {
+            "src": "/pwa-icon.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/pwa-icon.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

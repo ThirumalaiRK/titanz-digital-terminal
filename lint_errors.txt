@@ -1,0 +1,213 @@
+﻿
+> vite_react_shadcn_ts@1.1.0 lint
+> eslint .
+
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\BottomNav.tsx
+  107:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\CacheBuster.tsx
+  16:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\PWAInstallPrompt.tsx
+  10:58  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  23:47  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  36:51  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\ProductDetailModal.tsx
+  26:87  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  32:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\admin\AddCategoryModal.tsx
+  35:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  47:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  57:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\admin\AddMenuItemModal.tsx
+  117:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  207:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\admin\AdminNotifications.tsx
+  14:64  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  67:53  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\admin\DataSecuritySection.tsx
+   21:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   59:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  119:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  295:56  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  312:27  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\admin\EditMenuItemModal.tsx
+  140:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  229:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\loyalty\LoyaltyCapture.tsx
+  44:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\ui\badge.tsx
+  29:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\ui\button.tsx
+  47:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\ui\command.tsx
+  24:11  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\ui\form.tsx
+  129:10  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\ui\navigation-menu.tsx
+  111:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\ui\sidebar.tsx
+  636:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\ui\sonner.tsx
+  27:19  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\ui\textarea.tsx
+  5:18  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\components\ui\toggle.tsx
+  37:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\contexts\CartContext.tsx
+  70:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\hooks\useCategories.ts
+  28:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\hooks\useGsapAnimations.ts
+  365:22  error    Unexpected any. Specify a different type                                                                                                                                                                                         @typescript-eslint/no-explicit-any
+  371:6   warning  React Hook useEffect has a missing dependency: 'callback'. Either include it or remove the dependency array. If 'callback' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\hooks\useLoyalty.ts
+  157:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\hooks\useMenu.ts
+  43:53  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  44:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  55:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\hooks\useOrders.ts
+   36:52  error    Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+   43:47  error    Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+   93:8   warning  React Hook useEffect has a missing dependency: 'updateOrderStatus'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  172:27  error    Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+  212:23  error    Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\hooks\useStoreStatus.ts
+  35:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  65:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\lib\cookingEngine.ts
+  69:9  error  'baseMin' is never reassigned. Use 'const' instead  prefer-const
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\lib\pwa.ts
+  53:26  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\CustomerTracking.tsx
+  12:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  14:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  29:67  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  46:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\Loyalty.tsx
+   23:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   35:56  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  141:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\Menu.tsx
+  117:75  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  117:99  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  122:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  136:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\OrderTracking.tsx
+   21:38  error    Unexpected any. Specify a different type                                                                  @typescript-eslint/no-explicit-any
+   22:48  error    Unexpected any. Specify a different type                                                                  @typescript-eslint/no-explicit-any
+   24:34  error    Unexpected any. Specify a different type                                                                  @typescript-eslint/no-explicit-any
+   43:66  error    Unexpected any. Specify a different type                                                                  @typescript-eslint/no-explicit-any
+  176:49  error    Unexpected any. Specify a different type                                                                  @typescript-eslint/no-explicit-any
+  186:69  error    Unexpected any. Specify a different type                                                                  @typescript-eslint/no-explicit-any
+  248:6   warning  React Hook useEffect has a missing dependency: 'order'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\Orders.tsx
+   16:42  error    Unexpected any. Specify a different type                                                                                                         @typescript-eslint/no-explicit-any
+  104:8   warning  React Hook useEffect has missing dependencies: 'fetchUserOrders' and 'handleRealtimeUpdate'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  106:44  error    Unexpected any. Specify a different type                                                                                                         @typescript-eslint/no-explicit-any
+  342:80  error    Unexpected any. Specify a different type                                                                                                         @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\Payment.tsx
+  189:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\SignatureSpecials.tsx
+  221:88  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\admin\AdminAnalytics.tsx
+   53:46  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+   54:48  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+   55:44  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+   56:68  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+   78:6   warning  React Hook useEffect has a missing dependency: 'fetchAnalytics'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  117:23  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+  175:27  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+  185:19  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+  185:27  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+  240:29  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+  245:85  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+  266:55  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+  268:49  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+  280:21  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+  289:93  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\admin\AdminDevices.tsx
+  78:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\admin\AdminLiveOrders.tsx
+  133:6   warning  React Hook useEffect has missing dependencies: 'storeSettings.current_load_mode' and 'storeSettings.load_threshold'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  220:6   warning  React Hook useEffect has a missing dependency: 'processQueue'. Either include it or remove the dependency array                                                          react-hooks/exhaustive-deps
+  227:6   warning  React Hook useEffect has a missing dependency: 'processQueue'. Either include it or remove the dependency array                                                          react-hooks/exhaustive-deps
+  269:51  error    Unexpected any. Specify a different type                                                                                                                                 @typescript-eslint/no-explicit-any
+  416:70  error    Unexpected any. Specify a different type                                                                                                                                 @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\admin\AdminLogin.tsx
+  57:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\admin\AdminLoyalty.tsx
+   98:52  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  150:8   warning  React Hook useEffect has a missing dependency: 'syncBackend'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  171:80  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  190:25  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  265:25  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  348:25  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\admin\AdminLoyaltyScanner.tsx
+    2:1    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+   43:44   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   45:64   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   73:122  error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   77:41   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  124:22   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  165:42   error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  167:64   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  167:76   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  168:53   error  Redundant double negation                                                                                            no-extra-boolean-cast
+  178:53   error  Redundant double negation                                                                                            no-extra-boolean-cast
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\admin\AdminMenuItems.tsx
+   96:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  134:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  182:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\admin\AdminPromoManager.tsx
+  128:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  165:53  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+F:\TITANZ ORDER APP\fried-food-hub-main\src\pages\admin\AdminSettings.tsx
+  141:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+Γ£û 117 problems (99 errors, 18 warnings)
+  3 errors and 0 warnings potentially fixable with the `--fix` option.
+

@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TITANZ Fried Chicken Design System */
+
+/* Hide scrollbar but keep scroll functionality */
+* {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari, Opera */
+}
+
+@layer base {
+  :root {
+    /* Deep dark theme - matching TITANZ designs */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Primary: Bold Red for CTAs */
+    --primary: 0 84% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Dark surface for buttons */
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    /* Muted: Subtle grey text */
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 55%;
+
+    /* Accent: Fiery Orange for prices/highlights */
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders */
+    --border: 0 0% 18%;
+    --input: 0 0% 15%;
+    --ring: 0 84% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom TITANZ tokens */
+    --titanz-red: 0 84% 50%;
+    --titanz-orange: 25 95% 53%;
+    --titanz-dark: 0 0% 4%;
+    --titanz-card: 15 10% 8%;
+    --titanz-card-hover: 15 10% 12%;
+    --titanz-glow: 25 100% 50%;
+
+    /* Gradients */
+    --gradient-fire: linear-gradient(135deg, hsl(0 84% 50%) 0%, hsl(25 95% 53%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 6%) 0%, hsl(0 0% 2%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(15 10% 10%) 0%, hsl(15 10% 6%) 100%);
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(25 100% 50% / 0.15);
+    --shadow-red: 0 4px 20px hsl(0 84% 50% / 0.3);
+
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 0 84% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 0 84% 50%;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 84% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 18%;
+    --input: 0 0% 15%;
+    --ring: 0 84% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Valid for all actionable elements to remove 300ms delay */
+  a, button, input, select, textarea, [role="button"] {
+    touch-action: manipulation;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior-y: none; /* Prevent bounce effect which can feel laggy */
+    -webkit-tap-highlight-color: transparent; /* Remove gray tap highlight */
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer components {
+
+  /* TITANZ Typography */
+  .font-display {
+    font-family: 'Oswald', sans-serif;
+  }
+
+  .text-gradient-fire {
+    background: linear-gradient(135deg, hsl(0 84% 60%) 0%, hsl(25 95% 53%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card with glow effect */
+  .card-glow {
+    background: linear-gradient(145deg, hsl(15 10% 10%) 0%, hsl(15 10% 6%) 100%);
+    box-shadow: 0 0 40px hsl(25 100% 50% / 0.08);
+    border: 1px solid hsl(0 0% 15%);
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 0 50px hsl(25 100% 50% / 0.12);
+    border-color: hsl(0 0% 20%);
+  }
+
+  /* Fire button */
+  .btn-fire {
+    background: linear-gradient(135deg, hsl(0 84% 50%) 0%, hsl(0 70% 45%) 100%);
+    box-shadow: 0 4px 20px hsl(0 84% 50% / 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .btn-fire:hover {
+    background: linear-gradient(135deg, hsl(0 84% 55%) 0%, hsl(0 70% 50%) 100%);
+    box-shadow: 0 6px 25px hsl(0 84% 50% / 0.4);
+    transform: translateY(-1px);
+  }
+
+  /* Badge styles */
+  .badge-hot {
+    background: hsl(0 84% 50%);
+    color: white;
+  }
+
+  .badge-promo {
+    background: hsl(0 84% 50%);
+    color: white;
+  }
+
+  .badge-best-seller {
+    background: hsl(25 95% 53%);
+    color: white;
+  }
+
+  /* Pattern overlay */
+  .pattern-diagonal {
+    background-image: repeating-linear-gradient(45deg,
+        transparent,
+        transparent 2px,
+        hsl(0 0% 10%) 2px,
+        hsl(0 0% 10%) 4px);
+  }
+
+  /* Ambient glow background */
+  .ambient-glow {
+    position: relative;
+  }
+
+  .ambient-glow::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(circle, hsl(25 100% 50% / 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+@layer utilities {
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px hsl(25 100% 50% / 0.2);
+    }
+
+    50% {
+      box-shadow: 0 0 40px hsl(25 100% 50% / 0.4);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+/* TITANZ High-Fidelity Toast Transitions */
+[data-sonner-toast] {
+  --mobile-offset: 20px;
+  --tablet-offset: 20px;
+  --desktop-offset: 20px;
+  z-index: 9999 !important;
+}
+
+[data-sonner-toast][data-y-position="top"][data-x-position="right"] {
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease !important;
+}
+
+/* Enter: Right to Left */
+[data-sonner-toast][data-state="visible"] {
+  transform: translateX(0) !important;
+  opacity: 1 !important;
+}
+
+/* Exit: Left to Right */
+[data-sonner-toast][data-state="hidden"] {
+  transform: translateX(120%) !important;
+  opacity: 0 !important;
+}
+
+/* Ensure toast is never behind nav */
+.sonner-provider {
+  position: relative;
+  z-index: 10000;
+}
