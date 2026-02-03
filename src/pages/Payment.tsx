@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
-import { ArrowRight, Smartphone, QrCode, Wallet, ChevronUp, Receipt, Flame, CheckCircle2, X, Info } from 'lucide-react';
+import { ArrowRight, Smartphone, QrCode, Wallet, ChevronUp, Receipt, Flame, CheckCircle2, X, Info, Copy } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import { useLoyalty } from '@/hooks/useLoyalty';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,8 @@ import { useFadeIn, useStaggerFadeIn, useScaleIn } from '@/hooks/useGsapAnimatio
 import {
     Dialog,
     DialogContent,
+    DialogTitle,
+    DialogDescription,
 } from "@/components/ui/dialog";
 import { secureStorage } from '@/lib/encryption';
 
@@ -22,7 +24,15 @@ const Payment = () => {
     const [storeSettings, setStoreSettings] = useState({ upi_id: 'titanz@upi', store_name: 'Titanz' });
     const [showQRModal, setShowQRModal] = useState(false);
     const [isProcessing, setIsProcessing] = useState(false);
-    const [pendingOrderNumber, setPendingOrderNumber] = useState<string | null>(() => sessionStorage.getItem('titanz_pending_order_id'));
+    const [pendingOrderNumber, setPendingOrderNumber] = useState<string | null>(null);
+    useEffect(() => {
+        // Only load from session if we are not resetting, but since user reported issues, start fresh safely
+        const saved = sessionStorage.getItem('titanz_pending_order_id');
+        if (saved) setPendingOrderNumber(saved);
+
+        // Listen for reset events if we adding a mechanism later, 
+        // effectively this state init is safe now combined with the cancel action.
+    }, []);
 
     useEffect(() => {
         const fetchSettings = async () => {
@@ -55,15 +65,17 @@ const Payment = () => {
         const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
         if (!isMobile) {
-            toast.info("Opening UPI App...", {
-                description: "If nothing happens, please use the QR code scanner on your mobile device."
+            toast.warning("Mobile Device Required", {
+                description: "Deep-linking to UPI apps requires a mobile device. Please scan the QR code instead."
             });
+            return; // Prevent browser error on desktop
         }
 
+        toast.info("Opening Payment App...");
         // Slight delay to allow toast to render
         setTimeout(() => {
             window.location.href = upiLink;
-        }, 100);
+        }, 500);
     };
 
     const handleConfirmPayment = async () => {
@@ -84,23 +96,26 @@ const Payment = () => {
                 // REUSE ID: Only fetch if we don't have one already
                 let orderNumber = pendingOrderNumber;
                 if (!orderNumber) {
-                    const { data: newOrderNumber, error: seqError } = await supabase.rpc('get_next_order_number');
-                    if (seqError) throw seqError;
-                    orderNumber = newOrderNumber;
+                    // Force check session one last time before fetching new
+                    const sessionSaved = sessionStorage.getItem('titanz_pending_order_id');
+                    if (sessionSaved) {
+                        orderNumber = sessionSaved;
+                        setPendingOrderNumber(sessionSaved);
+                    } else {
+                        const { data: newOrderNumber, error: seqError } = await supabase.rpc('get_next_order_number');
+                        if (seqError) throw seqError;
+                        orderNumber = newOrderNumber;
 
-                    // Save to State AND Session
-                    setPendingOrderNumber(orderNumber);
-                    sessionStorage.setItem('titanz_pending_order_id', orderNumber as string);
+                        // Save to State AND Session
+                        setPendingOrderNumber(orderNumber);
+                        sessionStorage.setItem('titanz_pending_order_id', orderNumber as string);
+                    }
                 }
 
                 setShowQRModal(true);
 
-                // SWAPPED BEHAVIOR: Auto-Redirect for 'Scan QR', Manual for 'UPI Payment'
-                if (paymentMethod === 'qr') {
-                    setTimeout(() => {
-                        handlePayViaApp();
-                    }, 500);
-                }
+                // Note: We intentionally do NOT auto-redirect here anymore.
+                // The new unified modal gives the user the choice to 'Pay via App' or Scan.
             } catch (err) {
                 toast.error('Failed to generate order sequence.');
             } finally {
@@ -138,7 +153,7 @@ const Payment = () => {
                     customer_id: customer?.id || null,
                     phone_number: customer?.phone_number || null,
                     status: 'new',
-                    payment_status: paymentMethod === 'cash' ? 'unpaid' : 'paid',
+                    payment_status: paymentMethod === 'cash' ? 'unpaid' : 'pending',
                     total_amount: total,
                     order_type: sessionStorage.getItem('titanz_order_type') || 'dine_in',
                 })
@@ -185,10 +200,10 @@ const Payment = () => {
                 console.error('Failed to save guest order locally', e);
             }
 
-            navigate(`/order-tracking?id=${order.id}`);
-        } catch (error: any) {
+            navigate(`/order-tracking?id=${order.order_number}`);
+        } catch (error) {
             console.error('Order creation error:', error);
-            toast.error(error.message || 'Failed to place order. Please try again.', { id: 'payment-loading' });
+            toast.error((error as Error).message || 'Failed to place order. Please try again.', { id: 'payment-loading' });
         } finally {
             setIsProcessing(false);
         }
@@ -227,7 +242,12 @@ const Payment = () => {
                             <span className="font-display font-bold text-lg text-white">{storeSettings.store_name}</span>
                         </div>
                         <button
-                            onClick={() => navigate(-1)}
+                            onClick={() => {
+                                // AGGRESSIVE RESET: Wipe both session storage and local state
+                                sessionStorage.removeItem('titanz_pending_order_id');
+                                setPendingOrderNumber(null);
+                                navigate(-1);
+                            }}
                             className="text-sm text-gray-400 hover:text-white transition-colors px-4 py-2 bg-[#1a1a1a] rounded-lg"
                         >
                             Cancel
@@ -280,7 +300,7 @@ const Payment = () => {
 
                     <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="space-y-3">
                         <div ref={paymentMethodsRef} className="space-y-3">
-                            {/* UPI Payment */}
+                            {/* Unified UPI Option */}
                             <label
                                 className={`flex items-center justify-between p-4 rounded-2xl border-2 cursor-pointer transition-all ${paymentMethod === 'upi'
                                     ? 'border-[#ff4444] bg-[#ff4444]/5'
@@ -293,33 +313,13 @@ const Payment = () => {
                                         <Smartphone className={`w-6 h-6 ${paymentMethod === 'upi' ? 'text-white' : 'text-[#ff4444]'}`} />
                                     </div>
                                     <div>
-                                        <div className="font-bold text-white mb-1">UPI Payment</div>
-                                        <div className="text-xs text-[#ff4444] font-mono">
-                                            {storeSettings.upi_id || 'Not Configured'}
+                                        <div className="font-bold text-white mb-1">UPI / Scan QR</div>
+                                        <div className="text-xs text-gray-400">
+                                            Pay via GPay, PhonePe, Paytm or Scanner
                                         </div>
                                     </div>
                                 </div>
                                 <RadioGroupItem value="upi" className={paymentMethod === 'upi' ? 'border-[#ff4444]' : 'border-gray-400'} />
-                            </label>
-
-                            {/* Scan QR */}
-                            <label
-                                className={`flex items-center justify-between p-4 rounded-2xl border-2 cursor-pointer transition-all ${paymentMethod === 'qr'
-                                    ? 'border-[#ff4444] bg-[#ff4444]/5'
-                                    : 'border-[#2a2a2a] bg-[#1a1a1a] hover:border-[#3a3a3a]'
-                                    }`}
-                            >
-                                <div className="flex items-center gap-4">
-                                    <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${paymentMethod === 'qr' ? 'bg-[#ff4444]' : 'bg-[#2a2a2a]'
-                                        }`}>
-                                        <QrCode className={`w-6 h-6 ${paymentMethod === 'qr' ? 'text-white' : 'text-[#ff4444]'}`} />
-                                    </div>
-                                    <div>
-                                        <div className="font-bold text-white mb-1">Scan QR</div>
-                                        <div className="text-xs text-gray-400">Scan code on the counter</div>
-                                    </div>
-                                </div>
-                                <RadioGroupItem value="qr" className={paymentMethod === 'qr' ? 'border-[#ff4444]' : 'border-gray-400'} />
                             </label>
 
                             {/* Cash */}
@@ -375,12 +375,22 @@ const Payment = () => {
 
             {/* UPI QR Payment Modal */}
             <Dialog open={showQRModal} onOpenChange={setShowQRModal}>
+                {/* 
+                  ACCESSIBILITY FIX: 
+                  Radix UI Dialog requires a Title and Description for screen readers.
+                  We use the primitive components to satisfy the context requirement.
+                */}
                 <DialogContent className="bg-[#121212] border-white/5 text-white rounded-[32px] p-0 w-full max-w-sm overflow-hidden">
+                    <DialogDescription className="sr-only">
+                        Scan the QR code to complete your payment via UPI.
+                    </DialogDescription>
+
                     {/* Compact Header */}
                     <div className="bg-[#ff4444] px-4 py-3 flex items-center justify-between">
                         <div className="flex items-center gap-2">
                             <QrCode className="w-5 h-5 text-white" />
-                            <span className="font-display font-black italic uppercase text-sm">Scan & Pay</span>
+                            {/* Use DialogTitle component with our styles */}
+                            <DialogTitle className="font-display font-black italic uppercase text-sm">Scan & Pay</DialogTitle>
                         </div>
                         <button
                             onClick={() => setShowQRModal(false)}
@@ -391,35 +401,36 @@ const Payment = () => {
                     </div>
 
                     <div className="p-4 space-y-4">
-                        {/* Split Layout: QR Left, Info Right */}
-                        <div className="flex gap-4">
-                            {/* QR Section */}
-                            <div className="w-1/2 relative bg-white p-2 rounded-2xl shrink-0">
-                                <img
-                                    src={qrImageUrl}
-                                    alt="Payment QR"
-                                    className="w-full h-full object-contain"
-                                />
+                        {/* Details Only (QR Removed for Counter Security) */}
+                        <div className="w-full flex flex-col items-center justify-center space-y-4 text-center py-4">
+                            <div>
+                                <p className="text-xs text-gray-500 uppercase font-bold tracking-wider mb-1">Total Payable</p>
+                                <p className="text-5xl font-display font-black text-[#ff4444] tracking-tighter">₹{total.toFixed(2)}</p>
                             </div>
 
-                            {/* Details Section */}
-                            <div className="w-1/2 flex flex-col justify-center space-y-2">
-                                <div>
-                                    <p className="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Amount</p>
-                                    <p className="text-2xl font-display font-bold text-[#ff4444]">₹{total.toFixed(2)}</p>
-                                </div>
+                            <div className="w-full max-w-[200px] bg-[#1a1a1a] rounded-xl p-3 border border-white/5">
+                                <p className="text-[10px] text-gray-500 uppercase font-bold tracking-wider mb-1">Paying To</p>
+                                <p className="text-sm text-white font-mono font-bold break-all leading-tight">{storeSettings.upi_id}</p>
+                            </div>
 
-                                <div className="bg-[#1a1a1a] rounded-xl p-2 border border-white/5">
-                                    <p className="text-[9px] text-gray-500 font-mono break-all leading-tight">{storeSettings.upi_id}</p>
-                                </div>
-
-                                {pendingOrderNumber && (
-                                    <div className="bg-[#ff4444]/10 border border-[#ff4444]/20 rounded-xl p-2">
-                                        <p className="text-[8px] text-[#ff4444] font-black tracking-widest uppercase">Ref Code</p>
-                                        <p className="text-xs text-white font-bold">{pendingOrderNumber}</p>
+                            {pendingOrderNumber && (
+                                <button
+                                    onClick={() => {
+                                        const noteText = `Titanz Order: ${pendingOrderNumber}`;
+                                        navigator.clipboard.writeText(noteText);
+                                        toast.success("Copied to clipboard!", {
+                                            description: `"${noteText}" copied.`
+                                        });
+                                    }}
+                                    className="w-full max-w-[200px] bg-[#ff4444]/10 border border-[#ff4444]/20 rounded-xl p-3 flex flex-col items-center gap-1 hover:bg-[#ff4444]/20 transition-colors group active:scale-95"
+                                >
+                                    <div className="flex items-center gap-1">
+                                        <p className="text-[10px] text-[#ff4444] font-black tracking-widest uppercase">Add Note</p>
+                                        <Copy className="w-3 h-3 text-[#ff4444] opacity-50 group-hover:opacity-100 transition-opacity" />
                                     </div>
-                                )}
-                            </div>
+                                    <p className="text-xl text-white font-black tracking-widest">{pendingOrderNumber}</p>
+                                </button>
+                            )}
                         </div>
 
                         {/* Instructions (Compact) */}

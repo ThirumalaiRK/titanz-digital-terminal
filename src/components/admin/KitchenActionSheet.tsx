@@ -5,20 +5,21 @@ import {
     SheetTitle,
     SheetDescription,
 } from "@/components/ui/sheet";
-import { Order } from "@/data/vendorData";
+import { Order, PaymentStatus } from "@/data/vendorData";
 import { Button } from "@/components/ui/button";
-import { Timer, AlertTriangle, FastForward, CheckCircle2, X } from "lucide-react";
+import { Timer, AlertTriangle, FastForward, CheckCircle2, X, Wallet } from "lucide-react";
 import { toast } from "sonner";
-import { formatOrderNumber } from "@/lib/utils";
+import { formatOrderNumber, cn } from "@/lib/utils";
 
 interface KitchenActionSheetProps {
     order: Order | null;
     open: boolean;
     onOpenChange: (open: boolean) => void;
     onStatusChange: (id: string, status: string, prepTime?: number) => void;
+    onPaymentStatusChange: (id: string, status: PaymentStatus) => void;
 }
 
-export const KitchenActionSheet = ({ order, open, onOpenChange, onStatusChange }: KitchenActionSheetProps) => {
+export const KitchenActionSheet = ({ order, open, onOpenChange, onStatusChange, onPaymentStatusChange }: KitchenActionSheetProps) => {
     if (!order) return null;
 
     const handleQuickAdjust = (minutes: number) => {
@@ -42,8 +43,9 @@ export const KitchenActionSheet = ({ order, open, onOpenChange, onStatusChange }
                 <SheetHeader className="mt-4 mb-10">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-4">
-                            <div className="w-16 h-16 bg-[#ff4444]/10 rounded-[24px] flex items-center justify-center border border-[#ff4444]/20 p-2">
-                                <span className="text-xl font-black text-white italic underline underline-offset-8 break-all leading-tight">{formatOrderNumber(order.orderNumber)}</span>
+                            <div className="min-w-[70px] bg-[#ff4444]/10 rounded-[24px] flex flex-col items-center justify-center border border-[#ff4444]/20 p-2 py-3">
+                                <span className="text-xl font-black text-white italic underline underline-offset-8 break-all leading-tight text-center">{formatOrderNumber(order.orderNumber)}</span>
+                                <span className="text-[10px] font-bold text-[#ff4444] mt-1 block">₹{order.total}</span>
                             </div>
                             <div>
                                 <SheetTitle className="text-2xl font-display font-black italic uppercase text-white tracking-tight">Adjust Decision</SheetTitle>
@@ -71,6 +73,35 @@ export const KitchenActionSheet = ({ order, open, onOpenChange, onStatusChange }
                 </div>
 
                 <div className="mt-4 space-y-4">
+                    {(order.paymentStatus !== 'paid') && (
+                        <Button
+                            onClick={() => {
+                                onPaymentStatusChange(order.id, 'paid');
+                                // Auto-finalize if the order is already physically ready
+                                if (order.status === 'ready') {
+                                    onStatusChange(order.id, 'completed');
+                                }
+                            }}
+                            className={cn(
+                                "w-full h-16 text-white rounded-[24px] flex items-center justify-center gap-4 group shadow-xl border transition-all",
+                                order.status === 'ready'
+                                    ? "bg-green-600 hover:bg-green-500 shadow-green-900/20 border-green-400/20"
+                                    : "bg-blue-600 hover:bg-blue-500 shadow-blue-900/20 border-blue-400/20"
+                            )}
+                        >
+                            <Wallet className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                            <div className="flex flex-col items-start gap-0.5">
+                                <span className="text-lg font-black italic uppercase tracking-widest leading-none">
+                                    {order.status === 'ready' ? "Receive Cash & Finish" : "Verify & Mark Paid"}
+                                </span>
+                                <span className="text-[10px] font-bold opacity-70 uppercase tracking-wider">
+                                    {order.status === 'ready'
+                                        ? <>One-Tap Checkout • <span className="text-sm font-black text-white ml-1">₹{order.total}</span></>
+                                        : <>{order.paymentMethod?.toUpperCase() || 'CASH'} • <span className="text-sm font-black text-white ml-1">₹{order.total}</span></>}
+                                </span>
+                            </div>
+                        </Button>
+                    )}
                     <Button
                         onClick={markHighPriority}
                         className="w-full h-16 bg-[#ff4444] hover:bg-red-600 rounded-[24px] flex items-center justify-center gap-4 group"

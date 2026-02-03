@@ -9,11 +9,11 @@ import { toast } from 'sonner';
 import gsap from 'gsap';
 import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/ui/button';
-import { Order } from '@/data/vendorData';
+import { Order, PaymentStatus } from '@/data/vendorData';
 import { calculateDecisionEngineETA, DEFAULT_COOKING_SETTINGS } from '@/lib/cookingEngine';
 
 const AdminLiveOrders = () => {
-  const { orders, loading, updateOrderStatus, refetch } = useOrders();
+  const { orders, loading, updateOrderStatus, updatePaymentStatus, refetch } = useOrders();
 
   // Online Status Monitoring
   const [isOnline, setIsOnline] = useState(navigator.onLine);
@@ -186,23 +186,11 @@ const AdminLiveOrders = () => {
 
     window.speechSynthesis.speak(utterance);
 
-    // Custom Toast for System Alert style matching image 1
-    toast.custom((t) => (
-      <div className="bg-[#1a1a1a] border-l-4 border-green-500 p-4 shadow-2xl rounded-r-xl flex items-center justify-between min-w-[320px] animate-in slide-in-from-bottom-10">
-        <div className="flex items-center gap-4">
-          <div className="w-10 h-10 bg-green-500/20 rounded-full flex items-center justify-center">
-            <Volume2 className="w-5 h-5 text-green-500" />
-          </div>
-          <div>
-            <p className="text-[10px] font-black uppercase tracking-widest text-green-500">System Alert</p>
-            <p className="text-white font-bold">Announcing Order {formatOrderNumber(nextOrder.orderNumber)}</p>
-          </div>
-        </div>
-        <button onClick={() => toast.dismiss(t)} className="text-gray-500 hover:text-white">
-          <X className="w-4 h-4" />
-        </button>
-      </div>
-    ), { duration: 4000 });
+    // Unified Notification Logic: 
+    // We already have a toast from useOrders. We don't need a second "System Alert" toast cluttering the UI.
+    // The voice announcement is sufficient for the "Alert" aspect.
+
+    // toast.custom(...) removed to prevent double-stacking notifications.
   }, [audioEnabled, isSpeaking, voiceSettings]);
 
   // Watch for new orders to announce
@@ -257,10 +245,13 @@ const AdminLiveOrders = () => {
   // GSAP Animations
   useEffect(() => {
     if (containerRef.current) {
-      gsap.fromTo(containerRef.current.children,
-        { opacity: 0, y: 30, scale: 0.95 },
-        { opacity: 1, y: 0, scale: 1, stagger: 0.1, duration: 0.6, ease: "power4.out" }
-      );
+      const cards = Array.from(containerRef.current.children);
+      if (cards.length > 0) {
+        gsap.fromTo(cards,
+          { opacity: 0, y: 30, scale: 0.95 },
+          { opacity: 1, y: 0, scale: 1, stagger: 0.1, duration: 0.6, ease: "power4.out" }
+        );
+      }
     }
   }, [sortedOrders.length, rushMode]);
 
@@ -271,6 +262,11 @@ const AdminLiveOrders = () => {
 
   const handleStatusUpdate = (id: string, status: Order['status'], prepTime?: number) => {
     updateOrderStatus(id, status, prepTime);
+    setIsActionSheetOpen(false);
+  };
+
+  const handlePaymentStatusUpdate = (id: string, status: PaymentStatus) => {
+    updatePaymentStatus(id, status);
     setIsActionSheetOpen(false);
   };
 
@@ -404,6 +400,7 @@ const AdminLiveOrders = () => {
         open={isActionSheetOpen}
         onOpenChange={setIsActionSheetOpen}
         onStatusChange={handleStatusUpdate}
+        onPaymentStatusChange={handlePaymentStatusUpdate}
       />
 
       {!isOnline && (

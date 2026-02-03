@@ -7,6 +7,8 @@ import {
   Dialog,
   DialogContent,
   DialogTrigger,
+  DialogTitle,
+  DialogDescription,
 } from "@/components/ui/dialog";
 import { supabase } from '@/lib/supabase';
 import { cn, formatOrderNumber } from '@/lib/utils';
@@ -27,6 +29,7 @@ const OrderTracking = () => {
   const burstTriggered = useRef(false);
 
   const audioContextRef = useRef<AudioContext | null>(null);
+  const previousStatusRef = useRef<string | null>(null); // Track previous status to prevent duplicate notifications
 
   // Cleanup AudioContext on unmount
   useEffect(() => {
@@ -152,9 +155,9 @@ const OrderTracking = () => {
     const fetchOrder = async () => {
       try {
         setLoading(true);
-        const { data: orderData, error: orderError } = await supabase
-          .from('orders')
-          .select(`
+
+        // Initialize base query
+        const baseQuery = supabase.from('orders').select(`
             *,
             order_items (
               *,
@@ -163,12 +166,25 @@ const OrderTracking = () => {
                 batch_settings
               )
             )
-          `)
-          .eq('id', orderId)
-          .single();
+          `);
+
+        // Determine if UUID or Order Number
+        const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(orderId);
+
+        let finalQuery;
+        if (isUUID) {
+          finalQuery = baseQuery.eq('id', orderId).single();
+        } else {
+          finalQuery = baseQuery.eq('order_number', orderId).single();
+        }
+
+        const { data: orderData, error: orderError } = await finalQuery;
+
+
 
         if (orderError) throw orderError;
         setOrder(orderData);
+        previousStatusRef.current = orderData.status; // Initialize tracker
 
         // Format items for cooking engine
         const formattedOrder = {
@@ -196,16 +212,25 @@ const OrderTracking = () => {
     };
 
     fetchOrder();
+  }, [orderId]);
+
+  // Realtime Subscription (Depends on resolved Order ID)
+  useEffect(() => {
+    if (!order?.id) return;
 
     const subscription = supabase
-      .channel(`order-${orderId}`)
+      .channel(`order-${order.id}`)
       .on('postgres_changes', {
         event: 'UPDATE',
         schema: 'public',
         table: 'orders',
-        filter: `id=eq.${orderId}`
+        filter: `id=eq.${order.id}`
       }, (payload) => {
-        if (payload.new.status === 'ready') {
+        const newStatus = payload.new.status;
+        const prevStatus = previousStatusRef.current;
+
+        // ONLY trigger if status actually CHANGED to ready (ignore payment updates)
+        if (newStatus === 'ready' && prevStatus !== 'ready') {
           triggerHypeEffect();
           setShowReadyModal(true);
           showLocalNotification(
@@ -213,19 +238,22 @@ const OrderTracking = () => {
             `Your Titanz order ${formatOrderNumber(payload.new.order_number)} is ready for pickup!`,
             window.location.href
           );
-        } else if (payload.new.status === 'preparing') {
+        } else if (newStatus === 'preparing' && prevStatus !== 'preparing') {
           showLocalNotification(
             "Chef is Sizzling! 🍗",
             `Your order ${formatOrderNumber(payload.new.order_number)} is now being prepared.`,
             window.location.href
           );
         }
-        setOrder(payload.new);
+
+        // Update the ref immediately after check
+        previousStatusRef.current = newStatus;
+        setOrder((prev: any) => ({ ...prev, ...payload.new }));
       })
       .subscribe();
 
     return () => { subscription.unsubscribe(); };
-  }, [orderId]);
+  }, [order?.id]);
 
   // Media Session Metadata (Live Island Simulation)
   useEffect(() => {
@@ -412,13 +440,16 @@ const OrderTracking = () => {
       {/* Ready Modal */}
       <Dialog open={showReadyModal} onOpenChange={setShowReadyModal}>
         <DialogContent className="bg-[#1a1a1a] border-white/10 text-white rounded-[40px] p-8 max-w-xs text-center">
+          {/* Accessible Title (Visually Hidden) - Required by Radix */}
+          <DialogTitle className="sr-only">Order Ready</DialogTitle>
+
           <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-green-500">
             <CheckCircle2 className="w-10 h-10 text-green-500" />
           </div>
           <h2 className="text-4xl font-black italic uppercase tracking-tighter mb-2 italic">IT'S HOT!</h2>
-          <p className="text-gray-400 font-bold uppercase tracking-widest text-[10px] mb-8 leading-relaxed">
+          <DialogDescription className="text-gray-400 font-bold uppercase tracking-widest text-[10px] mb-8 leading-relaxed">
             Your order is waiting at the counter.
-          </p>
+          </DialogDescription>
           <Button onClick={() => setShowReadyModal(false)} className="w-full bg-[#ff4444] h-14 rounded-2xl font-black italic uppercase italic tracking-widest">
             I'm Here
           </Button>

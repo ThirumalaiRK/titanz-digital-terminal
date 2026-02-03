@@ -18,6 +18,7 @@ import Loyalty from "./pages/Loyalty";
 import Orders from "./pages/Orders";
 import NotFound from "./pages/NotFound";
 import AnimationShowcase from "./pages/AnimationShowcase";
+import DynamicQRRedirect from "./pages/DynamicQRRedirect";
 
 // Admin pages
 import AdminLogin from "./pages/admin/AdminLogin";
@@ -62,7 +63,7 @@ const App = () => {
       <TooltipProvider>
         <CartProvider>
           <PWAInstallPrompt />
-          <Sonner position="top-right" duration={4000} closeButton />
+          <Sonner position="top-center" visibleToasts={1} duration={3000} closeButton swipeDirections={['left', 'right', 'top']} />
           <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <CacheBuster />
             <Routes>
@@ -78,6 +79,9 @@ const App = () => {
               <Route path="/loyalty" element={<Loyalty />} />
               <Route path="/orders" element={<Orders />} />
               <Route path="/animations" element={<AnimationShowcase />} />
+
+              {/* Dynamic QR Handler */}
+              <Route path="/q/:id" element={<DynamicQRRedirect />} />
 
               {/* Admin Auth */}
               <Route path="/admin/login" element={<AdminLogin />} />

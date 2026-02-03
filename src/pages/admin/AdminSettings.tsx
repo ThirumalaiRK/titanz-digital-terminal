@@ -506,12 +506,24 @@ const AdminSettings = () => {
                         <div className="bg-[#0a0a0a] border border-blue-500/10 rounded-2xl p-6">
                             <div className="mb-4">
                                 <h4 className="text-white font-bold text-sm">Sequence Reset</h4>
-                                <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wide">Restart the counter for a new business day or month.</p>
+                                <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wide">Restart the counter for a new business day.</p>
                             </div>
                             <Button
-                                onClick={() => {
-                                    setSettings({ ...settings, order_sequence_seed: 1 });
-                                    toast.success("Sequence Reset", { description: "Next order will start from TNZ-001" });
+                                onClick={async () => {
+                                    try {
+                                        // Update the server-side seed directly
+                                        const { error } = await supabase.from('store_settings')
+                                            .update({ order_sequence_seed: 0 })
+                                            .eq('id', 1);
+
+                                        if (error) throw error;
+
+                                        setSettings({ ...settings, order_sequence_seed: 0 });
+                                        toast.success("Sequence Reset", { description: "Next order will start from TNZ-001" });
+                                    } catch (err) {
+                                        console.error(err);
+                                        toast.error("Reset Failed");
+                                    }
                                 }}
                                 className="w-full h-12 bg-black border border-white/10 hover:border-blue-500 text-blue-500 hover:text-white hover:bg-blue-600 font-black uppercase tracking-widest rounded-xl transition-all"
                             >

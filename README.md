@@ -4,6 +4,8 @@
 
 ![Project Banner](https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=2070&auto=format&fit=crop)
 
+### 🔴 **LIVE DEMO:** [https://titanzfc.in/](https://titanzfc.in/)
+
 ## 📋 Overlay
 
 **Titanz Order App** is a dual-interface application designed to modernize restaurant operations:

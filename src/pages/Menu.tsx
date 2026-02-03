@@ -11,7 +11,8 @@ import { useStoreStatus } from '@/hooks/useStoreStatus';
 import { useFadeIn, useStaggerFadeIn } from '@/hooks/useGsapAnimations';
 import { cn } from '@/lib/utils';
 import heroChickenBucket from '@/assets/hero-chicken-bucket.jpg';
-import ProductDetailModal from '@/components/ProductDetailModal';
+import ProductDetailModal, { Addon } from '@/components/ProductDetailModal';
+import { OptimizedImage } from '@/components/ui/OptimizedImage';
 import StoreClosedBanner from '@/components/customer/StoreClosedBanner';
 import PullToRefresh from '@/components/PullToRefresh';
 import PromoCarousel from '@/components/menu/PromoCarousel';
@@ -114,12 +115,12 @@ const Menu = () => {
     setSelectedProduct(item);
   };
 
-  const handleModalAddToCart = (item: MenuItem, quantity: number, addons: any[], selectedVariant: any | null, finalPrice: number) => {
+  const handleModalAddToCart = (item: MenuItem, quantity: number, addons: Addon[], selectedVariant: { name: string; price: number } | null, finalPrice: number) => {
     // If selectedVariant exists, the item name might differ or price differ
     const unitPrice = finalPrice / quantity;
 
     // Create unique ID
-    const addonIds = addons.map((a: any) => a.id || a.name).sort().join('_');
+    const addonIds = addons.map((a) => a.id || a.name).sort().join('_');
     const variantId = selectedVariant ? selectedVariant.name : 'base';
     const cartItemId = `${item.id}_${variantId}_${addonIds}`;
 
@@ -133,7 +134,7 @@ const Menu = () => {
         name: itemName,
         price: unitPrice,
         image: item.image,
-        customizations: addons.map((a: any) => a.name)
+        customizations: addons.map((a) => a.name)
       });
     }
 
@@ -258,7 +259,10 @@ const Menu = () => {
 
               <div ref={menuGridRef} className="grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filteredItems.map((item) => (
-                  <div key={item.id} className="relative bg-[#1a1a1a] rounded-2xl overflow-hidden border border-[#2a2a2a] hover:border-[#ff4444]/30 transition-all group">
+                  <div
+                    key={item.id}
+                    className="relative bg-[#1a1a1a] rounded-2xl overflow-hidden border border-[#2a2a2a] hover:border-[#ff4444]/30 transition-all group will-change-transform"
+                  >
                     {/* Premium Gradient Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-br from-white/[0.02] via-transparent to-black/40 pointer-events-none" />
                     <div className="absolute inset-0 bg-[#ff4444]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -285,11 +289,12 @@ const Menu = () => {
                       </div>
 
                       <div className="w-28 h-28 md:w-32 md:h-32 flex-shrink-0 rounded-xl overflow-hidden bg-gradient-to-br from-[#1a2a2a] to-[#0a1a1a]">
-                        {item.image ? (
-                          <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center text-3xl">🍗</div>
-                        )}
+                        <OptimizedImage
+                          src={item.image}
+                          alt={item.name}
+                          className="w-full h-full object-cover"
+                          fallbackContent={<div className="text-3xl">🍗</div>}
+                        />
                       </div>
                     </div>
                   </div>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Clock, AlertCircle, CheckCircle2, MoreHorizontal, Zap, Timer, Package, Utensils } from 'lucide-react';
+import { Clock, AlertCircle, AlertTriangle, CheckCircle2, MoreHorizontal, Zap, Timer, Package, Utensils } from 'lucide-react';
 import { Order } from '@/data/vendorData';
 import { cn, formatOrderNumber } from '@/lib/utils';
 import { calculateDecisionEngineETA, CookingSettings, DEFAULT_COOKING_SETTINGS } from '@/lib/cookingEngine';
@@ -108,6 +108,16 @@ export const DecisionEngineCard = ({
                                     </span>
                                 </div>
                             )}
+
+                            {/* Payment Status Warning */}
+                            {order.paymentStatus !== 'paid' && (
+                                <div className="px-2 py-0.5 rounded-md border border-red-500/20 bg-red-500/10 flex items-center gap-1.5 animate-pulse">
+                                    <AlertTriangle className="w-3 h-3 text-red-500" />
+                                    <span className="text-[9px] font-black uppercase tracking-wider text-red-500">
+                                        {order.paymentStatus === 'pending' ? `Verify ${order.paymentMethod?.toUpperCase() || 'PAY'} • ₹${order.total}` : `Collect Cash • ₹${order.total}`}
+                                    </span>
+                                </div>
+                            )}
                         </div>
                     </div>
 
@@ -187,9 +197,14 @@ export const DecisionEngineCard = ({
                     {order.status === 'new' && (
                         <Button
                             onClick={() => onStatusChange(order.id, 'preparing')}
-                            className="flex-1 h-14 bg-white text-black hover:bg-green-500 hover:text-white font-black italic uppercase italic tracking-widest rounded-2xl transition-all shadow-xl active:scale-[0.98]"
+                            className={cn(
+                                "flex-1 h-14 font-black italic uppercase italic tracking-widest rounded-2xl transition-all shadow-xl active:scale-[0.98]",
+                                order.paymentStatus !== 'paid'
+                                    ? "bg-amber-100 text-amber-900 hover:bg-amber-200 border-2 border-amber-500/20"
+                                    : "bg-white text-black hover:bg-green-500 hover:text-white"
+                            )}
                         >
-                            Start Prep
+                            {order.paymentStatus !== 'paid' ? "Start Prep (Unpaid)" : "Start Prep"}
                         </Button>
                     )}
                     {order.status === 'preparing' && (
@@ -201,12 +216,21 @@ export const DecisionEngineCard = ({
                         </Button>
                     )}
                     {order.status === 'ready' && (
-                        <Button
-                            onClick={() => onStatusChange(order.id, 'completed')}
-                            className="flex-1 h-12 bg-[#2a2a2a] text-white hover:bg-white hover:text-black font-black uppercase tracking-widest rounded-2xl transition-all"
-                        >
-                            Finalize Order
-                        </Button>
+                        order.paymentStatus === 'paid' ? (
+                            <Button
+                                onClick={() => onStatusChange(order.id, 'completed')}
+                                className="flex-1 h-12 bg-[#2a2a2a] text-white hover:bg-white hover:text-black font-black uppercase tracking-widest rounded-2xl transition-all"
+                            >
+                                Finalize Order
+                            </Button>
+                        ) : (
+                            <Button
+                                onClick={() => onOpenActions(order)}
+                                className="flex-1 h-12 bg-red-600 text-white hover:bg-red-700 font-black uppercase tracking-widest rounded-2xl transition-all shadow-lg shadow-red-900/20 animate-pulse"
+                            >
+                                Collect Payment (₹{order.total})
+                            </Button>
+                        )
                     )}
                 </div>
             </div>

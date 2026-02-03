@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
-import { Order, OrderStatus } from '@/data/vendorData';
+import { Order, OrderStatus, PaymentStatus } from '@/data/vendorData';
 import { toast } from 'sonner';
 
 export const useOrders = () => {
@@ -34,6 +34,7 @@ export const useOrders = () => {
                 customerName: o.customer_name,
                 status: o.status as OrderStatus,
                 paymentStatus: o.payment_status as any,
+                paymentMethod: o.payment_method,
                 total: Number(o.total_amount),
                 note: o.note,
                 createdAt: new Date(o.created_at),
@@ -103,9 +104,10 @@ export const useOrders = () => {
                 { event: 'INSERT', schema: 'public', table: 'orders' },
                 (payload) => {
                     console.log('Real-time INSERT:', payload);
-                    fetchOrders(); // Refetch required to get joined order_items
-                    toast.success(`New Order Received! #${payload.new.order_number}`, {
+                    fetchOrders(); // Fetches full relational data (items, customer)
+                    toast.success(`New Order #${payload.new.order_number}`, {
                         id: `order-new-${payload.new.id}`,
+                        duration: 2000 // Shortened duration
                     });
                 }
             )
@@ -194,6 +196,21 @@ export const useOrders = () => {
         }
     };
 
+    const updatePaymentStatus = async (orderId: string, status: PaymentStatus) => {
+        setOrders(prev => prev.map(o =>
+            o.id === orderId ? { ...o, paymentStatus: status } : o
+        ));
+
+        const { error } = await supabase.from('orders').update({ payment_status: status }).eq('id', orderId);
+
+        if (error) {
+            toast.error('Failed to update payment status');
+            fetchOrders();
+        } else {
+            toast.success(`Payment marked as ${status}`);
+        }
+    };
+
     const deleteOrder = async (orderId: string) => {
         try {
             const { error } = await supabase
@@ -215,5 +232,5 @@ export const useOrders = () => {
         }
     };
 
-    return { orders, loading, updateOrderStatus, deleteOrder, refetch: fetchOrders };
+    return { orders, loading, updateOrderStatus, deleteOrder, updatePaymentStatus, refetch: fetchOrders };
 };

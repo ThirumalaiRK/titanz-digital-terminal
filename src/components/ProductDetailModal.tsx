@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { MenuItem } from '@/data/menuData';
 import gsap from 'gsap';
 
-interface Addon {
+export interface Addon {
     id: string;
     name: string;
     price: number;
@@ -23,13 +23,13 @@ interface ProductDetailModalProps {
     isOpen: boolean;
     onClose: () => void;
     product: MenuItem | null;
-    onAddToCart: (item: MenuItem, quantity: number, addons: Addon[], selectedVariant: any | null, totalPrice: number) => void;
+    onAddToCart: (item: MenuItem, quantity: number, addons: Addon[], selectedVariant: { name: string; price: number } | null, totalPrice: number) => void;
 }
 
 const ProductDetailModal = ({ isOpen, onClose, product, onAddToCart }: ProductDetailModalProps) => {
     const [quantity, setQuantity] = useState(1);
     const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
-    const [selectedVariant, setSelectedVariant] = useState<any | null>(null);
+    const [selectedVariant, setSelectedVariant] = useState<{ name: string; price: number } | null>(null);
 
     useEffect(() => {
         if (isOpen && product) {

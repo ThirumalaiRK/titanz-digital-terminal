@@ -1,6 +1,6 @@
 // Mock data for vendor dashboard orders
 export type OrderStatus = 'new' | 'preparing' | 'ready' | 'completed' | 'cancelled';
-export type PaymentStatus = 'paid' | 'pending' | 'failed';
+export type PaymentStatus = 'paid' | 'pending' | 'failed' | 'unpaid';
 
 export interface OrderItem {
   id: string;
@@ -22,6 +22,7 @@ export interface Order {
   items: OrderItem[];
   status: OrderStatus;
   paymentStatus: PaymentStatus;
+  paymentMethod?: string;
   total: number;
   note?: string;
   createdAt: Date;
